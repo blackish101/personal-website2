@@ -1,0 +1,228 @@
+
+:root {
+    --bg: #fdfcf8;
+    --text: #2d2d2d;
+    --text-muted: #6a6a6a;
+    --accent: #8da290;
+    --white: #ffffff;
+    --border: #eceae4;
+    --transition: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.page-padding {
+    padding-top: 150px;
+    padding-bottom: 50px;
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(253, 252, 248, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.nav-logo {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+}
+
+
+.hero-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.badge {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 450px;
+}
+
+.image-frame {
+    width: 300px;
+    height: 400px;
+    border-radius: 20px;
+    border: 10px solid var(--white);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.image-frame:hover img {
+    transform: scale(1.05);
+}
+
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    font-weight: 500;
+}
+
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.fav-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.fav-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+}
+
+.icon { font-size: 1.5rem; margin-bottom: 1rem; }
+
+
+.hobby-layout, .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.hobby-box {
+    background: #f4f2ee;
+    padding: 2.5rem;
+    border-radius: 20px;
+}
+
+.details-list p {
+    margin-bottom: 0.5rem;
+}
+
+
+.form-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    font-family: inherit;
+}
+
+button {
+    width: 100%;
+    padding: 1rem;
+    background: var(--text);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+button:hover {
+    background: var(--accent);
+}
+
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-wrapper, .hobby-layout, .about-grid, .input-group {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero-content h1 { font-size: 2.5rem; }
+    .image-frame { margin: 0 auto; }
+    .page-padding { padding-top: 100px; }
+}
+.hobby-box:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+}
